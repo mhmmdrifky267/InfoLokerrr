@@ -18,6 +18,10 @@ setelah migrasi `supabase/migrations/20261210224000_create_applicant_profiles.sq
 RLS diterapkan di Supabase. Isi `PII_ENCRYPTION_KEY` dengan 64 karakter hex acak untuk mengaktifkan
 penyimpanan nomor WhatsApp terenkripsi.
 
+Untuk menampilkan data lowongan contoh pada deployment Vercel, atur
+`NEXT_PUBLIC_SHOW_DEMO_JOBS=1` pada Environment Variables lalu redeploy. Data contoh diberi label
+"DATA CONTOH - BUKAN LOWONGAN NYATA" dan bukan rekrutmen aktif.
+
 Brankas CV membutuhkan penerapan migrasi
 `supabase/migrations/20261210231500_create_cv_vault.sql` di Supabase SQL Editor. Migrasi ini membuat
 tabel metadata, RLS, batas tiga file, bucket private `cv-vault`, serta kebijakan storage.

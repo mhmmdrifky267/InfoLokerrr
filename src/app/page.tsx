@@ -106,9 +106,13 @@ export default async function HomePage() {
                 <article className="job-card" key={job.id}>
                   <div className="job-card__head">
                     <span className="company-mark">{job.companyInitials}</span>
-                    <span className="verified-badge">
-                      <b aria-hidden="true">✓</b> {job.verificationLabel}
-                    </span>
+                    {job.isDummy ? (
+                      <span className="demo-job-badge">DATA CONTOH - BUKAN LOWONGAN NYATA</span>
+                    ) : (
+                      <span className="verified-badge">
+                        <b aria-hidden="true">✓</b> {job.verificationLabel}
+                      </span>
+                    )}
                   </div>
                   <h3>{job.title}</h3>
                   <p className="job-card__company">{job.companyName}</p>

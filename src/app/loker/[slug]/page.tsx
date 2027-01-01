@@ -91,6 +91,9 @@ export default async function JobDetailPage({ params, searchParams }: PageProps)
             <div className="job-detail-hero__main">
               <div className="detail-company-mark">{job.companyInitials}</div>
               <div>
+                {job.isDummy && (
+                  <span className="demo-job-badge">DATA CONTOH - BUKAN LOWONGAN NYATA</span>
+                )}
                 <p className="detail-industry">{job.industryLabel}</p>
                 <h1>{job.title}</h1>
                 <p className="detail-company-name">{job.companyName}</p>
@@ -215,24 +218,46 @@ export default async function JobDetailPage({ params, searchParams }: PageProps)
           </article>
 
           <aside className="job-detail-sidebar">
-            <section className="detail-verification">
-              <div className="detail-verification__head">
-                <span>Verifikasi pemberi kerja</span>
-                <b>Aktif</b>
-              </div>
-              <div className="detail-verification__body">
-                <span className="verification-seal" aria-hidden="true">✓</span>
-                <div>
-                  <strong>{job.verificationLabel}</strong>
-                  <p>Identitas perusahaan telah diberi status verifikasi pada platform.</p>
+            {job.isDummy ? (
+              <section className="detail-verification detail-verification--demo" role="note">
+                <div className="detail-verification__head">
+                  <span>Status data</span>
+                  <b>CONTOH</b>
                 </div>
-              </div>
-            </section>
+                <div className="detail-verification__body">
+                  <span className="verification-seal" aria-hidden="true">!</span>
+                  <div>
+                    <strong>Bukan lowongan nyata</strong>
+                    <p>Data simulasi untuk demonstrasi. Status verifikasi perusahaan tidak berlaku.</p>
+                  </div>
+                </div>
+              </section>
+            ) : (
+              <section className="detail-verification">
+                <div className="detail-verification__head">
+                  <span>Verifikasi pemberi kerja</span>
+                  <b>Aktif</b>
+                </div>
+                <div className="detail-verification__body">
+                  <span className="verification-seal" aria-hidden="true">✓</span>
+                  <div>
+                    <strong>{job.verificationLabel}</strong>
+                    <p>Identitas perusahaan telah diberi status verifikasi pada platform.</p>
+                  </div>
+                </div>
+              </section>
+            )}
 
             <section className="detail-source">
               <p>Asal informasi</p>
               <strong>{job.sourceName}</strong>
-              <span>{isOfficialSource ? "Sumber agregasi resmi" : "Diposting langsung oleh perusahaan"}</span>
+              <span>
+                {job.isDummy
+                  ? "Data simulasi internal - bukan rekrutmen"
+                  : isOfficialSource
+                    ? "Sumber agregasi resmi"
+                    : "Diposting langsung oleh perusahaan"}
+              </span>
               {job.externalUrl ? (
                 <a href={job.externalUrl} rel="noopener noreferrer" target="_blank">
                   Buka sumber resmi <span>↗</span>

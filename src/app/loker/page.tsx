@@ -187,7 +187,11 @@ export default async function JobsPage({ searchParams }: { searchParams: SearchP
                     </div>
                     <div className="result-card__body">
                       <div className="result-card__top">
-                        <span className="verified-badge"><b>✓</b>{job.verificationLabel}</span>
+                        {job.isDummy ? (
+                          <span className="demo-job-badge">DATA CONTOH - BUKAN LOWONGAN NYATA</span>
+                        ) : (
+                          <span className="verified-badge"><b>✓</b>{job.verificationLabel}</span>
+                        )}
                         {job.status === "CLOSED" ? (
                           <span className="result-card__closed">Rekrutmen berakhir</span>
                         ) : (
